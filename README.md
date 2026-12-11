@@ -17,6 +17,29 @@ Qualcomm, MediaTek. Not pursuing grad school.
 
 ## 01 — Projects
 
+**Sv32 MMU — Formally Verified Virtual-Memory Retrofit**
+Parameterized RISC-V Sv32 MMU (split I/D TLBs, 2-level hardware page-table
+walker, ASID, 4 MiB superpages, `sfence.vma`) retrofitted into a pipelined
+RV32IM core. Lockstep-verified against Spike with paging on — 5 seeds × 1000
+random programs, 0 divergences. Permission checker, arbiter, PTW, TLB and
+`mmu_top` (2+2 entries, under stated contracts) plus 16 SVA assertions proved
+unbounded via k-induction; 21/21 formal and 12/12 system-level planted mutants
+killed. Root-caused 3 bugs, e.g. a stale page-table walk filling the ITLB after
+`csrw satp`. 12-point TLB sweep on Artix-7: ~69–75 LUTs per TLB entry.
+SystemVerilog · Yosys/Boolector · Verilator · Spike · Vivado
+→ [repo](https://github.com/krss-94/rv32_sv32_mmu)
+
+**RISC-V Fusion/Isolation Pipeline — Instruction Fusion & Isolation-Domain Gating**
+Instruction fusion (5 idiom pattern-matchers) and isolation-domain gating on a
+5-stage in-order RISC-V pipeline, lockstep-verified against Spike across 5
+hardware configs — 92/92 tests passing. Root-caused and fixed a gating bug
+where the multiply/divide gate was wired to a diagnostic no-op flag instead of
+the real busy signal. Post-route timing (WNS) and SAIF power measured on Vivado;
+open-source ASIC cross-check (Yosys, OpenROAD on sky130): fusion ~2–5% area,
+isolation under 1%.
+SystemVerilog · Vivado · Verilator · Spike
+→ [repo](https://github.com/krss-94/riscv-fusion-isolation-pipeline)
+
 **FPGA Masked-Share Routing — Physical Isolation Limits**
 Investigated physical isolation of masked shares on Xilinx/AMD FPGAs,
 building masked AND, XOR, and NAND gadgets and evaluating placement and
@@ -36,6 +59,7 @@ predictor itself. Validated with Verilator across targeted workloads,
 including 11 memory-dependency misprediction events. Extending to wider
 predictor configurations as ongoing work.
 SystemVerilog · Vivado · Verilator · Zedboard
+→ [repo](https://github.com/krss-94/rsd)
 
 **PAIRS** — Phase Artifact Reduction Using Interpolation and Re-Sampling
 Multirate phase-vocoder pitch-shifting algorithm reducing transient
